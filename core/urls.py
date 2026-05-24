@@ -6,14 +6,17 @@ from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView, Sp
 urlpatterns = [
     path('admin/', admin.site.urls),
 
-    # API routes — rotas da API
+    # tasks API
     path('api/', include('tasks.urls')),
 
-    # JWT auth — autenticação JWT
+    # accounts API
+    path('api/auth/', include('accounts.urls')),
+
+    # JWT auth
     path('api/auth/login/', TokenObtainPairView.as_view(), name='token_obtain'),
     path('api/auth/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
 
-    # Swagger docs — documentação
+    # Swagger docs
     path('api/schema/', SpectacularAPIView.as_view(), name='schema'),
     path('swagger/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger'),
     path('redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
